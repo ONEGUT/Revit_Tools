@@ -1,0 +1,11 @@
+// autofilters.deleteFilters.json — DeleteFiltersEventHandler logs, for the "Remove from view"
+// trades-sidebar footer action inside FiltersSettingsWindow (RemoveSelectedTradesFromView()).
+{
+  "log": {
+    "noneSelected": "No filters selected.",
+    "notApplied":   "— '{0}' is not applied to this view — skipped.",   // {0} = filter name
+    "removeFailed": "Failed to remove filter {0}: {1}.",     // {0}=id {1}=error
+    "complete":     "Complete — {0} removed, {1} failed, {2} skipped (not on this view).",
+    "error":        "Error: {0}"
+  }
+}

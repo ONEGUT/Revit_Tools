@@ -1,0 +1,88 @@
+// controls.pickers.json — shared picker/selection control library text.
+// Files: RevitColorPickerPanel.xaml.cs, RevitColorPickerWindow.xaml.cs, RevitSwatchPicker.xaml.cs,
+//        RevitBrowserTreePicker.xaml.cs, RevitMultiSelectTabs.xaml.cs, RevitTagChipInput.xaml.cs.
+//
+// NOTE — deliberately left in code (not externalized):
+//  - RevitSwatchPicker's shape/fill kind tokens ("square","circle","tri","line","dash","solid","hatch","dots")
+//    are persisted/logic tokens compared with == and fed straight into RevitSwatchGlyph's Kind/Fill props;
+//    the FILL row's own visible label reuses that same token as its text, so translating it would desync the
+//    displayed word from the stored/compared value.
+//  - RevitColorPickerPanel's XML persistence tag/attribute names ("ColorSets","Set","Slot","RecentColors",
+//    "Color","activeIndex","name") and every "#RRGGBB"-style hex format string are data, not prose.
+//  - Segoe MDL2 / Unicode glyphs used icon-only (▾ ▸ × + ✕ ◐ ✓) stay in code per CLAUDE.md convention.
+//  - RevitLog.* context strings (e.g. "ColorPicker: load saved swatches") are diagnostics-only, out of scope.
+{
+  "colorPickerPanel": {
+    "defaults": {
+      "setFallbackName": "Set",
+      "setOneName": "Set 1",
+      "newSetName": "Set {0}"
+    },
+    "labels": {
+      "hex": "HEX",
+      "hashPrefix": "#",
+      "r": "R",
+      "g": "G",
+      "b": "B",
+      "a": "A",
+      "recent": "Recent"
+    },
+    "buttons": {
+      "clear": "Clear",
+      "edit": "Edit",
+      "delete": "Delete",
+      "deleteSet": "Delete Set",
+      "newSet": "+ New Set",
+      "add": "Add",
+      "remove": "Remove"
+    },
+    "tooltips": {
+      "projectSwatch": "{0} · Right-click to remove",
+      "emptySwatch": "Click to save current color here"
+    }
+  },
+  "colorPickerWindow": {
+    "title": "Pick Color",
+    "cancel": "Cancel",
+    "applyColor": "Apply Color"
+  },
+  "swatchPicker": {
+    "defaultTitle": "SYMBOL",
+    "shapeHeader": "{0} · SHAPE",
+    "fillHeader": "FILL",
+    "colorHeader": "COLOR",
+    "pickColorLabel": "Pick color…"
+  },
+  "browserTreePicker": {
+    "filterHint": "Filter views & sheets…",
+    "expandAll": "Expand all",
+    "collapse": "Collapse",
+    "noMatches": "No matches.",
+    "nothingToPick": "Nothing to pick in this project.",
+    "dependentsTooltip": "Right-click to select all dependent views",
+    "selectedPill": "{0} selected",
+    "viewWord": "view",
+    "sheetWord": "sheet",
+    "clear": "Clear",
+    "noneSelected": "None selected"
+  },
+  "multiSelectTabs": {
+    "selectedTabLabel": "Selected",
+    "noItemsSelected": "No items selected.",
+    "allGroupRow": "All {0}",                                  // {0} = group name
+    // ── Built-in search bar ──
+    "searchHint": "Search all groups…",                        // placeholder in the empty search box
+    "resultsTabLabel": "Results",                              // pinned cross-group match tab
+    "clear": "Clear",                                          // clears the search box
+    "matchCount": "{0} matches",                               // {0} = total matches across groups
+    "matchCountOne": "1 match",                                // singular form of matchCount
+    "allMatches": "All {0} matches",                           // Results tab bulk toggle
+    "allMatchesInGroup": "All {0} matches in {1}",              // {0} = count, {1} = group name
+    "noMatches": "No items match “{0}”."                       // {0} = the typed query
+  },
+  "tagChipInput": {
+    "freeTextHint": "Press Enter to add typed value",
+    "noMatchesFreeText": "No matches — press Enter to add",
+    "noMatches": "No matches"
+  }
+}

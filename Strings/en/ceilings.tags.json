@@ -1,0 +1,106 @@
+// ceilings.tags.json — Tag Ceilings tool window + handler logs.
+// Command: TagCeilingsCommand. Reads every ceiling in the selected RCPs once, plans tag
+// points off-model (centroid for compact ceilings, one per corner-to-corner stretch for
+// corridors, extra tags every MaxTagSpacing within a stretch), then writes them all in a
+// single transaction. Target views are opened first — a tag written into a CLOSED view
+// makes Revit recompute that view for every single tag.
+{
+  "title":    "Tag Ceilings",
+  "runLabel": "Place Tags →",
+
+  // Plural noun for the run strip and the 5% progress lines.
+  "noun": "tags",
+
+  "steps": {
+    "S1": "Select Ceiling Plan Views",
+    "S2": "Tag Options",
+    "S3": "Review & Run"
+  },
+
+  "summaries": {
+    "S3":            "Ready to run",
+    "viewsSelected": "{0} view(s) selected",       // {0} = selected view count
+    "options":       "{0}' spacing · {1}",          // {0} = spacing ft, {1} = replace/keep
+    "replace":       "replace existing",
+    "keep":          "keep existing"
+  },
+
+  "labels": {
+    "noViews":        "No reflected ceiling plan views found in this document.",
+    "pickerName":     "Ceiling plan views",
+    "viewsCaption":   "Ceiling plans to tag",
+    "viewsHint":      "Host and linked ceilings in each view are read once, then all placement is computed off-model.",
+
+    "tagTypeCaption": "Ceiling tag type",
+    "tagTypeHint":    "Ceiling tag types already loaded in this project. No family is loaded automatically.",
+    "noTagTypes":     "No ceiling tag types are loaded in this project. Load a ceiling tag family in Revit, then reopen this tool.",
+
+    "spacingCaption": "Maximum tag spacing (ft)",
+    "spacingHint":    "Along a corridor, each straight stretch between corners gets its own tag, plus extra tags when the stretch is longer than this. Rooms always get a single tag.",
+
+    "behaviourCaption":    "Behaviour",
+    "toggleReplaceLabel":  "Replace existing ceiling tags",
+    "toggleReplaceDesc":   "Deletes ceiling-category tags in each selected view before placing new ones.",
+    "toggleCoveredLabel":  "Account for covered ceilings",
+    "toggleCoveredDesc":   "A ceiling hidden by a lower one is tagged only on the part still visible."
+  },
+
+  "review": {
+    "itemViews":      "Views",
+    "itemTagType":    "Tag type",
+    "itemSpacing":    "Max spacing",
+    "itemReplace":    "Replace existing",
+    "itemCovered":    "Covered ceilings",
+    "viewsValue":     "{0} selected",               // {0} = view count
+    "spacingValue":   "{0} ft",                     // {0} = whole feet
+    "yes":            "Yes",
+    "no":             "No",
+    "coveredVisible": "Visible part only",
+    "coveredWhole":   "Whole footprint",
+    "note":           "Every ceiling is read once, then all tag points are computed off-model and written in a single transaction.",
+    "warnNoTagType":  "No ceiling tag type is loaded in this project — the run cannot place tags."
+  },
+
+  "log": {
+    "starting":             "Starting ceiling tag placement…",
+    "reading":              "Reading ceilings — {0} view(s)…",           // {0} = view count
+    "viewScanned":          "{0}: {1} host + {2} linked ceiling(s).",     // {0}=view {1}=host {2}=linked
+    "viewPlanned":          "{0}: planned {1} tag(s) across {2} ceiling(s) ({3} corridor).", // {0}=view {1}=tags {2}=ceilings {3}=corridors
+    "planned":              "Planned {0} tag(s) across {1} view(s).",     // {0}=tags {1}=views
+    "ringCorridors":        "{0} ring-shaped ceiling(s) loop other ceilings — tagged all the way around as corridors. A ring around a void (an atrium or shaft) still takes a single tag.",  // {0} = ring corridors
+    "fullyHidden":          "{0} ceiling(s) fully hidden by lower ceilings — skipped.",
+    "partlyHidden":         "{0} ceiling(s) partly covered — tagged on the visible part only.",
+    "regionSkipped":        "Skipped '{0}': {1}.",                        // {0}=ceiling {1}=reason
+    "ignoredOpenings":      "Ignored {0} small opening(s) in {1} ceiling(s) — light fixtures and diffusers are treated as solid ceiling.", // {0}=openings {1}=ceilings
+    // No ceiling is ever skipped for being small. One finer than the measuring grid is tagged
+    // at the centre of its footprint instead of at a measured point, and that is said out loud.
+    "belowGrid":            "{0} ceiling(s) are smaller than the measuring grid — tagged at the centre of their footprint.", // {0}=ceilings
+    "noGeometry":           "{0} ceiling(s) in '{1}' have no usable bottom face — skipped.", // {0}=count {1}=view
+    "noCeilingsInView":     "No ceilings found in view '{0}'.",
+    "viewSkipped":          "View {0} is not a plan view — skipped.",
+    "noViews":              "No views selected.",
+    "noActiveDocument":     "No active Revit document — cannot run.",
+
+    // ── View-level cross-check ──
+    // Every ceiling is compared against the view's own level, by level NAME first (the only
+    // identity that survives a link boundary) and world elevation second. Strays are still
+    // tagged — this reports that the level isolation filters did not fully take.
+    "levelCheckOk":         "{0}: all {2} ceiling(s) are on level '{1}'.",              // {0}=view {1}=level {2}=ceilings
+    "levelCheckSkipped":    "View '{0}' has no associated level — level check skipped.", // {0}=view
+    "levelMismatch":        "{0} ceiling(s) in '{1}' do not belong to level '{2}' — they are still tagged. Run Make Ceiling Grids or the per-level Ceiling Heatmap to isolate the view by level.", // {0}=count {1}=view {2}=level
+    "levelMismatchDetail":  "    {0} on level '{1}'.",                                  // {0}=count {1}=the other level
+    "levelMissing":         "{0} ceiling(s) in '{1}' have no Level at all — they cannot be checked or isolated by level.", // {0}=count {1}=view
+    "levelUnnamed":         "(unnamed)",  // stand-in when a stray ceiling's level has no readable name
+    "noTagType":            "No ceiling tag type selected, or it does not exist in this document.",
+    "nothingToPlace":       "No tags to place — every ceiling was hidden by a lower ceiling.",
+    "cancelledBeforeWrite": "Stopped by user before any tag was written — the model is unchanged.",
+    "placed":               "Placed {0} ceiling tag(s).",                 // {0} = placed
+    "placedReplaced":       "Placed {0} ceiling tag(s), replacing {1}.",  // {0}=placed {1}=deleted
+    "refFailed":            "Could not build a tag reference for element {0}: {1}",
+    "tagHostFailed":        "Host ceiling {0} — tag failed: {1}",
+    "tagLinkedFailed":      "Linked ceiling {0} — tag failed: {1}",
+    "noRefForRegion":       "Planned tag for region {0} has no Revit reference — skipped.",
+    "runHandlerMissing":    "Revit event handler unavailable — cannot run.",
+    "error":                "Ceiling tagging failed: {0}"
+  }
+}

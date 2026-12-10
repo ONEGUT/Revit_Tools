@@ -1,0 +1,82 @@
+// linkviews.level.json — Bulk Views by Level tool + run-handler logs.
+// Command: LinkViewsLevelCommand. NOTE: naming-slot tokens (None/Level/Scope Box/
+// View Type/Custom), mode tokens (ByLevel/ByScopeBox), and view-type codes (3D/FP/RCP)
+// stay as code identifiers — they drive switch/equality logic, not just display.
+{
+  "title": "Bulk Views by Level",
+  "runLabel": "Create Views in Revit →",
+
+  "steps": {
+    "S1": "Mode & Levels",
+    "S2": "View Types & Templates",
+    "S3": "View Naming",
+    "S4": "Review & Run"
+  },
+
+  "summaries": {
+    "S4":        "Ready to run",
+    "s1Levels":  "{0} · {1} level(s)",              // {0}=mode label {1}=level count
+    "s1Boxes":   "{0} · {1} level(s) · {2} box(es)" // {0}=mode {1}=levels {2}=boxes
+  },
+
+  "labels": {
+    "modeHeader":     "VIEW EXTENTS",
+    "modeByLevel":    "By Level (uncropped)",
+    "modeByScopeBox": "By Scope Box",
+    "modeHint":       "By Level creates uncropped views per level. By Scope Box creates one view set per scope box × level — plans get the box assigned to their Scope Box parameter (crop stays live), 3D views get the box bounds copied into their section box.",
+    "noBoxes":        "No scope boxes in this project — use the Scope Box Creator (or draw one via View ▸ Scope Box), then reopen this tool.",
+
+    "levelsHeader": "LEVELS",
+    "levelRow":     "{0}  ({1} ft)",                 // {0}=name {1}=elevation
+    "plannedCount": "{0} view(s) will be created.",  // {0}=count
+
+    "typeHeader":  "VIEW TYPES",
+    "type3dLabel": "3D Views",
+    "type3dDesc":  "Section-box 3D view (box bounds in Scope Box mode).",
+    "typeFpLabel": "Floor Plans",
+    "typeFpDesc":  "Floor plan per level (scope box assigned in Scope Box mode).",
+    "typeRcpLabel":"Ceiling Plans",
+    "typeRcpDesc": "Reflected ceiling plan per level (scope box assigned in Scope Box mode).",
+
+    "optionsHeader":    "PER-TYPE OPTIONS",
+    "colSubDiscipline": "Sub Discipline",
+    "colViewTemplate":  "View Template",
+    "templateNone":     "(none)"
+  },
+
+  "review": {
+    "itemMode":    "Extents",
+    "itemLevels":  "Levels",
+    "itemBoxes":   "Scope boxes",
+    "itemTypes":   "View types",
+    "itemMin":     "Views to create",
+    "levelsValue": "{0} selected",   // {0}=count
+    "boxesValue":  "{0} selected",   // {0}=count
+    "boxesNotUsed":"Not used",
+    "minValue":    "{0} view(s)",    // {0}=count
+    "note":        "Views whose generated name already exists are skipped, never overwritten. View templates are applied before crops and section boxes.",
+    "warnNoBoxes": "Scope Box mode is selected but the project has no scope boxes — create them with the Scope Box Creator first."
+  },
+
+  "log": {
+    "raising":            "Requesting view creation from Revit…",
+    "error":              "Run aborted: {0}",       // {0}=message
+    "nonFatalIssues":     "{0} non-fatal issue(s) logged to diagnostics.log during this run.",
+    "noLevels":           "No selected levels resolved in the host document.",
+    "noBoxes":            "No selected scope boxes resolved in the host document.",
+    "boxMissing":         "Scope box id {0} no longer exists — skipped.",  // {0}=element id
+    "no3dType":           "No 3D ViewFamilyType found — 3D views skipped.",
+    "noFpType":           "No Floor Plan ViewFamilyType found — floor plans skipped.",
+    "noRcpType":          "No Ceiling Plan ViewFamilyType found — ceiling plans skipped.",
+    "skipExists":         "Skipped '{0}' — a view with this name already exists.",  // {0}=name
+    "created3d":          "Created 3D view '{0}'.",         // {0}=name
+    "fail3d":             "3D view '{0}' failed: {1}",      // {0}=name {1}=message
+    "createdFp":          "Created floor plan '{0}'.",      // {0}=name
+    "failFp":             "Floor plan '{0}' failed: {1}",   // {0}=name {1}=message
+    "createdRcp":         "Created ceiling plan '{0}'.",    // {0}=name
+    "failRcp":            "Ceiling plan '{0}' failed: {1}", // {0}=name {1}=message
+    "boxAssignRefused":   "'{0}' was created but the scope box could not be assigned: {1}",  // {0}=view {1}=reason
+    "boxParamUnavailable":"the view has no writable Scope Box parameter",
+    "complete":           "Done — {0} created, {1} skipped, {2} failed."  // counts
+  }
+}

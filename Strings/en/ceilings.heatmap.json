@@ -1,0 +1,96 @@
+// ceilings.heatmap.json — Ceiling Elevation Heatmap tool window + handler logs.
+// Command: CeilingHeatmapCommand. Color-codes ceilings by height-offset bucket via
+// view filters, optionally placing a tag at each ceiling.
+{
+  "title": "Ceiling Elevation Heatmap",
+  "runLabel": "Apply Heatmap →",
+
+  "steps": {
+    "S1":     "Select Ceiling Plan Views",
+    "S_RAMP": "Color Ramp",
+    "S2":     "Run Options",
+    "S3":     "Review & Run"
+  },
+
+  "summaries": {
+    "S3":            "Ready to run",
+    "viewsSelected": "{0} view(s) selected",   // {0} = selected view count
+    "levelsSelected":"{0} level(s) selected — RCPs generated",
+    "s2Delete":      "Delete existing",
+    "s2Keep":        "Keep existing"
+  },
+
+  "labels": {
+    "noViews":          "No reflected ceiling plan views found in this document.",
+    "pickerName":       "Ceiling plan views",
+    "modeExisting":     "Use existing RCP views",
+    "modeGenerate":     "Generate heatmap RCPs per level",
+    "noLevels":         "No levels found in this document.",
+    "levelRow":         "{0}  ({1} ft)",                 // {0}=name {1}=elevation
+    "generateSuffix":   "View name suffix",
+    "generateTemplate": "View template (optional)",
+    "generateTemplateNone": "(none)",
+    "savedRamps":       "SAVED RAMPS",
+    "delete":           "Delete",
+    "load":             "Load",
+    "save":             "Save",
+    "rampNameTip":      "Ramp name…",
+    "rampSaved":        "Saved ramp \"{0}\".",              // {0} = ramp name
+    "rampSaveFailed":   "Couldn't save the ramp: {0}",      // {0} = error
+    "rampLoadFailed":   "Couldn't load the ramp: {0}",      // {0} = error
+    "rampDeleteFailed": "Couldn't delete the ramp: {0}",    // {0} = error
+    "colorStops":       "COLOR STOPS",
+    "chipLow":          "LOW",
+    "chipMid":          "MID",
+    "chipHigh":         "HIGH",
+    "rampPreview":      "RAMP PREVIEW",
+    "rampDisplay":      "{0} → {1} → {2}",      // low → mid → high hex; used in summary and review
+    "toggleDeleteLabel":"Delete existing heatmap filters",
+    "toggleDeleteDesc": "Remove all \"Ceiling Heatmap\" view filters from the project before applying the new set."
+  },
+
+  "review": {
+    "itemViews":  "Views selected",
+    "itemRamp":   "Color ramp",
+    "itemDelete": "Delete existing filters",
+
+    "viewsValue": "{0} view(s)",   // {0} = selected count
+    "generateValue": "{0} level(s) — RCPs generated",
+    "yes":        "Yes",
+    "no":         "No",
+
+    "note":       "Selected ceiling plan views are scanned for \"Height Offset From Level\" data in both the host model and every visible link. One view filter is created per distinct ceiling height and applied to every selected view as a solid surface color override. Linked ceilings are colored only where the link is displayed \"By Host View\"."
+  },
+
+  "log": {
+    "starting":          "Starting Ceiling Elevation Heatmap…",
+    "error":             "Error: {0}",
+    "runHandlerMissing": "Run handler not registered.",
+    "noViews":           "No views selected.",
+    "noRcpType":         "No ceiling plan view type exists in this project — create one in Revit first.",
+    "noViewsGenerated":  "No RCP views could be generated for the selected levels.",
+    "generated":         "Generated {0} RCP view(s), reused {1} existing.",
+    "generateFailed":    "Could not generate an RCP for level '{0}': {1}.",
+    "generateRenameConflict": "Could not rename generated RCP to '{0}' (name already in use) — kept Revit's default name.",  // {0}=intended name
+    "generateTemplateFailed": "Could not apply the view template to '{0}': {1}.",  // {0}=view name {1}=error
+    "scanning":          "Scanning ceiling height offsets from level (host + linked models)…",
+    "scanned":           "Scanned {0} host ceiling(s) and {1} linked ceiling(s).",
+    "noOffsets":         "No ceiling height offsets found in the selected views (checked the host model and every visible link).",
+    "foundBuckets":      "Found {0} distinct ceiling height(s).",
+    // {0} = bucket count
+    "manyBuckets":       "{0} distinct ceiling heights — that many filters will be created and applied to every selected view.",
+    "noSolidFill":       "Solid fill pattern not found — color overrides will be applied without a fill pattern.",
+    "creatingFilters":   "Creating and applying view filters…",
+    "filterCreateError": "Error creating filter '{0}': {1}.",       // {0}=name {1}=error
+    "filterApplyError":  "Error applying filter to view \"{0}\": {1}.",  // {0}=view name {1}=error
+    "complete":          "Complete — {0} filter(s) created, {1} reused.",
+    "range":             "Height-offset range: {0} AFF (low) → {1} AFF (high).",
+    "appliedTo":         "Applied to {0} view(s).",
+    "noHeatmapFilters":  "No existing heatmap filters found.",
+    "removingFilters":   "Removing {0} existing heatmap filter(s)…",
+    "filterDeleteError": "Could not delete filter '{0}': {1}.",
+    "tradeRegistered":   "Registered '{0}' trade with {1} rule(s).",
+    "rulesUpdateFailed": "Filters applied, but could not update the rules list: {0}.",
+    "linkNotByHost":     "Link \"{0}\" in view \"{1}\" is displayed \"{2}\", not \"By Host View\" — its ceilings will not be colored. Set it to \"By Host View\" in Visibility/Graphics to include them."
+  }
+}

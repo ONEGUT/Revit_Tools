@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RevitAddIns>
+  <AddIn Type="Application">
+    <Name>Revit Tools</Name>
+    <Assembly>RevitTools.dll</Assembly>
+    <FullClassName>RevitTools.App</FullClassName>
+    <AddInId>58F27C6A-BDD7-4FAD-90F6-DAC30F0A4638</AddInId>
+    <VendorId>RevitTools</VendorId>
+    <VendorDescription>Revit Tools — MEP Automation Suite</VendorDescription>
+  </AddIn>
+</RevitAddIns>

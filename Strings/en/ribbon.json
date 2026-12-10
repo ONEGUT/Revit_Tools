@@ -1,0 +1,240 @@
+// ribbon.json — Revit ribbon text: panel names, button labels, and hover tooltips.
+// Built in App.cs. Keys are addressed as "ribbon.<section>.<key>".
+// "\n" in a label forces a line break on the two-line ribbon buttons. Keep it.
+{
+  // panels — the grey panel titles along the Revit Tools ribbon tab.
+  // Order here is cosmetic (App.cs decides ribbon order); kept alphabetical-ish for scanning.
+  "panels": {
+    "setup":          "Setup",
+    "filtersLegends": "Filters & Legends",
+    "ceilings":       "Ceilings",
+    "views":          "Views",
+    "sheets":         "Sheets",
+    "export":         "Export",
+    "modify":         "Modify",
+    "dimensioning":   "Dimensioning",
+    "copyFromLink":   "Copy from Link",
+    "settings":       "Settings"
+  },
+
+  // buttons — each has a "label" (on the button) and a "tip" (hover tooltip)
+  "buttons": {
+    "upgradeLinks": {
+      "label": "Upgrade &\nLink Models",
+      "tip":   "Pick Revit files from any folder, choose each one's link placement, then upgrade every file to the current version, save it (to a folder you choose, back over the original, or as a cloud model), and link it into the active model. Files are processed one at a time to keep memory flat."
+    },
+    "replaceLink": {
+      "label": "Replace\nLink",
+      "tip":   "Swap a linked model for a new file, in place: point at the replacement, say which link it replaces, and it upgrades the file to this Revit version, writes it over the linked file's own path (or beside it under a new name), and re-points the SAME link at it — so the link's instances, view overrides, filters and phase mapping all survive. The new model is always re-seated onto the Survey Point and Project Base Point read from the link it replaces, and the result is measured and reported."
+    },
+    "linkAudit": {
+      "label": "Link\nAudit",
+      "tip":   "Read-only report on every linked model: load status, positioning, display mode (active view), pinned state, workset, attachment type, and last-saved time. Changes nothing."
+    },
+    "alignCoordinates": {
+      "label": "Align\nCoordinates",
+      "tip":   "Pick a host reference — Internal Origin, Project Base Point, Survey Point, or a grid intersection + level — move the host Survey Point and/or Project Base Point onto it, then align every selected link by its own chosen origin, rotating to match where both sides use a grid or survey point. Repositions the host's copy of each link only — use Push Coordinates to Links to commit the correction into the linked files."
+    },
+    "compareGrids": {
+      "label": "Compare\nGrids",
+      "tip":   "Read-only audit: compare grid lines across the host and loaded links once aligned, flagging grids that are missing, offset, rotated, or present in only one file."
+    },
+    "pushCoordinates": {
+      "label": "Push Coordinates\nto Links",
+      "tip":   "Commit an already-aligned link's position into the link file itself: unloads it, opens it standalone, moves its own Project Base Point/Survey Point to match, and saves in place — Synchronizing With Central for a workshared source — then publishes coordinates and re-places the link via Shared Coordinates."
+    },
+
+    "autoFilters": {
+      "label": "Auto\nFilters",
+      "tip":   "Open the Auto Filters window to configure and create view filters."
+    },
+    "legendCreation": {
+      "label": "Legend\nCreation",
+      "tip":   "Open the Legend Creation window to build, create, and update legend views."
+    },
+    "smartLegend": {
+      "label": "Smart\nLegend",
+      "tip":   "Build a legend per sheet from the colours actually used on that sheet's views."
+    },
+
+    "ceilingHeatmap": {
+      "label": "Ceiling\nHeatmap",
+      "tip":   "Color-code ceiling elevations by height using view filter overrides."
+    },
+    "tagCeilings": {
+      "label": "Tag\nCeilings",
+      "tip":   "Place ceiling tags at the centre of each ceiling, with one tag per corridor stretch and extra tags at a set spacing."
+    },
+    "ceilingGrids": {
+      "label": "Ceiling\nGrids",
+      "tip":   "Create, project, and reproject ceiling grid DWG exports."
+    },
+    "makeCeilingGrids": {
+      "label": "Make Ceiling Grids",
+      "tip":   "Create reflected ceiling plan views for each level showing only ceilings, and export them as DWG files."
+    },
+    "projectCeilingGrids": {
+      "label": "Project Grids",
+      "tip":   "Import a DWG ceiling plan and project its lines onto ceiling soffit faces."
+    },
+    "reprojectCeilingGrids": {
+      "label": "Reproject Grids",
+      "tip":   "Reproject existing ceiling grid model curves to updated ceiling elevations."
+    },
+
+    "bulkViews": {
+      "label": "Bulk Views",
+      "tip":   "Create views in bulk: by level (uncropped or bounded by scope boxes), duplicate, duplicate across view templates, duplicate as dependent, or one isolated view per linked file."
+    },
+    "linkViewsLevel": {
+      "label": "Bulk Views\nby Level",
+      "tip":   "Create 3D, floor plan, and ceiling plan views per level — uncropped, or bounded by scope boxes (plans get the Scope Box parameter; 3D gets the box bounds as its section box)."
+    },
+    "duplicateViews": {
+      "label": "Duplicate\nViews",
+      "tip":   "Bulk-duplicate views: plain duplicate, duplicate across view templates, or duplicate as dependent."
+    },
+    "viewsBulkDuplicate": {
+      "label": "Bulk Duplicate",
+      "tip":   "Duplicate selected views (Duplicate, With Detailing, or As Dependent) with token-based naming."
+    },
+    "viewsByTemplate": {
+      "label": "Bulk Views by Template",
+      "tip":   "Duplicate selected views across selected view templates, naming each from a token pattern."
+    },
+    "replicateDependentViews": {
+      "label": "Bulk Dependent Views",
+      "tip":   "Copy dependent views and their crop regions from a source view onto one or more target views."
+    },
+    "scopeBoxes": {
+      "label": "Scope\nBoxes",
+      "tip":   "Create and manage scope boxes."
+    },
+    "zones": {
+      "label": "Zones",
+      "tip":   "Project zones — define the building's levels and areas once, then use them to create views and sheets."
+    },
+    "zoneDiscover": {
+      "label": "Discover Zones",
+      "tip":   "Read a linked model and propose the buildings, levels and areas for this project's zone library. Nothing is changed until you review and accept the proposals."
+    },
+    "zoneViews": {
+      "label": "Create Views",
+      "tip":   "Create views from zones — pick the levels and areas, pick the view recipes, and each view is made with the right family type, template, scale, view range and crop already set."
+    },
+    "zoneSheets": {
+      "label": "Build Sheets",
+      "tip":   "Build sheets from zones — one sheet per level per sheet size per group, with every view placed at the exact position recorded for it. Composite groups put several views of one level on one sheet."
+    },
+    "zoneKeyPlan": {
+      "label": "Key Plans",
+      "tip":   "Create one key plan legend per area — the building outline from slab edges with that area highlighted. Legends can sit on many sheets, so one per area serves every sheet documenting it. Requires an existing legend to duplicate: Revit has no API to create one."
+    },
+    "zoneManager": {
+      "label": "Zone Manager",
+      "tip":   "Define and manage project zones — the building's levels and areas, their scope boxes, the view ranges and scales used to draw them, and the exact position each area occupies on each sheet size. Stored in the model, so the whole team shares one library."
+    },
+    "scopeBoxCreator": {
+      "label": "Scope Box Creator",
+      "tip":   "Create scope boxes from room clusters by duplicating a seed scope box — one per building (full height) or one per cluster per level — with slot-based naming."
+    },
+    "scopeBoxManager": {
+      "label": "Scope Box Manager",
+      "tip":   "Manage scope boxes: see which views and datums use each, assign to views or grids/levels/reference planes, bulk rename, and delete unused boxes."
+    },
+    "explodeViewByTrade": {
+      "label": "Explode View\nby Trade",
+      "tip":   "Duplicate a 3D view once per Auto Filters trade at the same camera angle and section box, isolating each trade by its view filters and stacking the views by element elevation."
+    },
+
+    "placeDependentViews": {
+      "label": "Create\nSheets",
+      "tip":   "Create sheets from views: one sheet per parent holding its dependents, one composite sheet per view with its callouts/sections, or one sheet per view holding just that single view."
+    },
+    "alignSheetViews": {
+      "label": "Align\nSheet Views",
+      "tip":   "Align the viewports on target sheets to the best-matching reference sheet so matching views overlay exactly. Views are paired by shared scope box (crop overlap otherwise), and can inherit the scope box, grid extents, crop size, and crop visibility. Missing or ambiguous counterparts are reported."
+    },
+    "bulkRename": {
+      "label": "Bulk\nRename",
+      "tip":   "Bulk-rename sheets or views via find & replace, prefix/suffix, sequential numbering, or token pattern."
+    },
+
+    "bulkExport": {
+      "label": "Bulk\nExport",
+      "tip":   "Export sheets and views to PDF, DWG, NWC, or IFC in bulk with token-based filenames."
+    },
+    "printView": {
+      "label": "Print\nView",
+      "tip":   "Export the active view or sheet to PDF using the same PDF settings as Bulk Export."
+    },
+
+    "splitElements": {
+      "label": "Split\nElements",
+      "tip":   "Split elements at level elevations, grid planes, reference planes, a regular cell grid, or into fixed lengths."
+    },
+    "splitByLevel": {
+      "label": "Split by Levels",
+      "tip":   "Split walls, columns, and MEP curves at selected level elevations."
+    },
+    "splitByGrid": {
+      "label": "Split by Grid Lines",
+      "tip":   "Split walls and MEP curves at selected grid plane intersections."
+    },
+    "splitByReferencePlane": {
+      "label": "Split by\nRef Plane",
+      "tip":   "Split walls and MEP curves at selected reference plane intersections."
+    },
+    "splitByCell": {
+      "label": "Split by Cell",
+      "tip":   "Split floors, ceilings, and filled regions into a regular grid of cells."
+    },
+    "splitByLength": {
+      "label": "Split by Length",
+      "tip":   "Cut ducts and pipes into fixed-length pieces. With no gap the pieces stay connected as one system."
+    },
+    "extendWalls": {
+      "label": "Extend\nWalls",
+      "tip":   "Set the top constraint of walls that extend above the ceiling to the next level up."
+    },
+
+    "clashDefinitions": {
+      "label": "Clash\nDefinitions",
+      "tip":   "Build and manage a library of named clash definitions (two element groups plus marking settings)."
+    },
+    "clashFinder": {
+      "label": "Clash Finder\n& Dimension",
+      "tip":   "Run saved clash definitions across selected views: detect clashes, place colored tagged markers, and dimension them out to grids or slab edges."
+    },
+    "clashElevationFinder": {
+      "label": "Clash Finder\n& Elevation",
+      "tip":   "Run saved clash definitions across selected sections and elevations: detect clashes, place colored round markers, and tag each with a spot elevation at the top, center, or bottom of the round."
+    },
+    "refineDimensions": {
+      "label": "Refine\nDimensions",
+      "tip":   "Re-dimension views that already have clash markers: dimension each marker to the nearest grid or slab edge visible in the view. Never detects clashes, creates callouts, or changes a view's scale."
+    },
+
+    "copyLinear": {
+      "label": "Copy\nLinear",
+      "tip":   "Copy linear linked runs into the host and split them into standard lengths, or replace them with a picked family at set intervals. Re-runs can process only changed elements."
+    },
+    "copyDatums": {
+      "label": "Copy\nDatums",
+      "tip":   "Copy grids, levels, and scope boxes from a linked model into the host. Datums whose name already exists in the host are skipped — Revit requires unique names for each."
+    },
+    "copyFromLink": {
+      "label": "Copy\nElements",
+      "tip":   "Copy elements from a linked model into the host: pick categories, then choose which family types within them to copy. Re-runs can process only changed elements."
+    },
+
+    "openSettings": {
+      "label": "Settings",
+      "tip":   "Open Revit Tools global settings — themes, UI size, and per-tool default options."
+    },
+    "overview": {
+      "label": "Overview",
+      "tip":   "Open the Tools Overview — a visual guide to every tool in the plugin and how they tie together."
+    }
+  }
+}

@@ -1,0 +1,176 @@
+// testing.alignSheetViews.json — Align Sheet Views tool + run-handler (Log) lines.
+// Command: AlignSheetViewsCommand. NOTE: log-level tone tokens ("warn"/"fail"/"pass") and the
+// "—" placeholder glyph stay in code. The run log carries no "info" tone at all: it is one
+// roll-up line per target sheet plus everything that actually went wrong, so every line here
+// is one the user is meant to read.
+{
+  "title": "Align Sheet Views",
+  "runLabel": "Align Views →",
+  "steps": {
+    "S1": "Source Sheets", "S2": "Target Sheets", "S3": "Options", "S4": "Review & Run"
+  },
+  "labels": {
+    "secReference": "REFERENCE SHEETS",
+    "noSheets": "No sheets were found in this project.",
+    "pickerSource": "Source reference sheets",
+    "secTargets": "SHEETS TO ALIGN",
+    "pickerTarget": "Target sheets to align",
+    // Shown instead of the picker when every sheet in the project is already a reference sheet.
+    "noTargetsLeft": "Every sheet in this project is selected as a reference sheet, so there is nothing left to align. Go back and untick the sheets you want to move.",
+    "secOverlap": "FALLBACK MATCH — MINIMUM OVERLAP (%)",
+    "secInherit": "INHERIT FROM SOURCE VIEW",
+    "optGrids": "Grid extents, heads and elbows",
+    "optCropVis": "Crop region visibility",
+    "optCropSize": "Crop size + annotation crop",
+    // Replaces optCropSize while "Scope box assignment" is ticked: the scope box governs the
+    // crop rectangle, so there is no separate crop-size decision left to make.
+    // Legends are sheet content, not a property of a matched view, so they get their own section
+    // rather than another row under "inherit from source view".
+    "secSheetContent": "SHEET CONTENT",
+    "optLegends": "Place legends from the reference sheet"
+  },
+  "review": {
+    "itemSource": "Reference Sheets", "itemTargets": "Target Sheets", "itemOverlap": "Fallback Overlap",
+    // Covers view inheritance AND legend placement: legends share this card rather than taking a
+    // fifth of their own, which would sit alone on its row in ReviewSummary's two-column grid.
+    "itemInherit": "Inherit & content",
+    "none": "— (none selected)",
+    "sheetCount": "{0} sheet(s)",
+    "overlapValue": "{0}% minimum (scope box matched first)",
+    // View titles are always aligned, so the clause is part of the sentence rather than a fragment.
+    // {1} is the legend clause — empty unless legends are being placed.
+    "warning": "Target viewports and their view titles{0} will be modified on every selected sheet.{1}",
+    "warnInherit": " (plus inherited {0})",
+    "warnLegends": " Legends on the reference sheet will be placed on, or moved within, every target sheet."
+  },
+  "inherit": {
+    "nothing": "Nothing",
+    "gridExtents": "grid extents, heads and elbows",
+    "cropVisibility": "crop visibility",
+    "cropSize": "crop size",
+    // Not an inherited view property — it shares the review card, so it shares this group.
+    "legends": "legends"
+  },
+  "summaries": {
+    "s1Single": "1 selected",
+    "s3Overlap": "overlap {0}%",
+    "s3Inherit": "  |  inherit",
+    "s3Legends": "  |  legends",
+    "S4": "Ready to run"
+  },
+  "log": {
+    "noDoc":              "No active project — open a document and try again.",
+    "noSourceSheets":     "No valid source sheets — open a document and pick at least one reference sheet.",
+    "sourceNoViews":      "Source '{0}' has no placeable views with a crop box — ignored as a reference.",
+    "noSourcesWithViews": "None of the selected source sheets carry placeable views — nothing to align to.",
+    "noTargets":          "No valid target sheets (a sheet listed as both source and target is treated as a source).",
+    "issuesRecorded":     "{0} non-fatal issue(s) recorded — see diagnostics log.",
+    "done":               "Done — {0} aligned, {1} error(s), {2} skipped across {3} target sheet(s).",
+    "fatalError":         "Align Sheet Views error: {0}",
+    "stoppedByUser":      "Stopped by user — {0} of {1} target sheet(s) processed; work so far preserved.",
+    "noPlaceableViews":   "[{0}] No placeable views found — cannot align this sheet.",
+    "noCounterpart":      "[{0}] No counterpart views found on any of the {1} source sheet(s) — left unchanged.",
+    // ── Why a reference view found no counterpart. "No counterpart" alone is not a
+    // diagnosis: a target sheet holding nothing of that view type and a candidate whose
+    // crop covers a different model area look identical in the log and need opposite
+    // fixes, so each cause names itself and quotes the numbers behind it.
+    "missNoEligible":       "[FAIL] {0} — no counterpart for '{1}': the target sheet holds no {2} view facing the same way.",
+    "missNoOverlap":        "[FAIL] {0} — no counterpart for '{1}': no view on the target sheet covers any of its model area (reference crop {2}).",
+    "missTargetTaken":      "[FAIL] {0} — no counterpart for '{1}': its closest match '{2}' ({3}% area) was already claimed by another reference view.",
+    "missLowOverlap":       "[FAIL] {0} — no counterpart for '{1}': closest is '{2}', but they share only {3}% of their model area (threshold {4}%). Reference crop {5}, target crop {6} — re-crop the target, or lower the overlap threshold on step 3.",
+    "cropSize":             "{0}' × {1}' @ 1:{2}",
+    "scopeBoxNone":         "none",
+    // ── Measurements worth seeing on a pair that DID align. None of these stop the run.
+    "scopeBoxMismatch":     "[WARN] {0} — '{1}': reference uses scope box '{2}', target has '{3}'. Scope box not applied; aligned from model space ({4}% area match).",
+    "areaMismatch":         "[WARN] {0} — '{1}': matched, but the two views share only {2}% of their model area. Reference crop {3}, target crop {4}.",
+    "matchedDifferentDepth": "[WARN] {0} — '{1}': matched on plan area only — the two views' cut depths do not overlap. Check it is the level you expect.",
+    "ambiguous":          "[{0}] AMBIGUOUS — source view '{1}' overlaps both '{2}' and '{3}'. Left unchanged.",
+    "extra":              "[{0}] EXTRA view '{1}' has no source counterpart — left unchanged.",
+    "scaleDiffers":       "[{0}] '{1}' scale 1:{2} differs from source 1:{3} — only the anchor point will register.",
+    "orientationDiffers": "[{0}] '{1}' orientation differs from source — field overlay not guaranteed.",
+    "rotated":            "[{0}] '{1}' viewport is rotated ({2}) — overlay aligns the anchor only.",
+    // The condensed run log: one line per target sheet, standing in for the routine detail.
+    "sheetOk":            "[{0}] {1} matching view(s) found and aligned.",
+    "sheetWithIssues":    "[{0}] {1} matching view(s) aligned — {2} issue(s) reported above.",
+    // Used instead of the two above when more than one reference sheet was selected, so a target
+    // aligned to the wrong reference is visible without adding a second line per sheet.
+    "sheetOkRef":         "[{0}] {1} matching view(s) found and aligned to reference '{2}'.",
+    "sheetWithIssuesRef": "[{0}] {1} matching view(s) aligned to reference '{3}' — {2} issue(s) reported above.",
+    "failedMove":         "[{0}] Failed to move '{1}' — see diagnostics log.",
+    "couldNotMatchCropSize":"[{0}] Could not match crop size for '{1}'.",
+    "couldNotMatchAnnoCrop":"[{0}] Could not match annotation crop for '{1}' (this view type may not support one).",
+    "couldNotMatchCropVis":"[{0}] Could not match crop visibility for '{1}'.",
+    "noGrids":            "[{0}] '{1}' has no grids — nothing for grid inheritance to copy.",
+    // Changed vs already-matching are split deliberately: a single "N trimmed" that counted
+    // no-op writes is exactly what made a broken run look like a successful one. Only the zero
+    // case prints — a pass that did the work does not need narrating.
+    "gridsResult":        "[{0}] Grids on '{1}': {2} updated, {3} already matching.",
+    "gridElbowStuck":     "[{0}] '{1}' grid '{2}': has a head elbow the source does not, and Revit would not clear it — left in place.",
+    "gridElbowRejected":  "[{0}] '{1}' grid '{2}': Revit rejected the source head elbow — the leader was created but not repositioned.",
+    // One line per remaining cause, so a zero result always names its reason. A bare
+    // "N skipped" cannot be acted on — it was hiding grids whose source view had no
+    // 2D extents at all, reported as if they were invisible or non-collinear.
+    "gridsBlocked":       "[{0}] Grids on '{1}': {2} blocked by a setting this tool will not change — see the lines above.",
+    "gridsNotShowable":   "[{0}] Grids on '{1}': Revit will not display {2} in this view — skipped (its settings already match the source view).",
+    "gridsNoSourceCurve": "[{0}] Grids on '{1}': {2} claim view-specific extents but returned no curve — not trimmed.",
+    "gridsRejected":      "[{0}] Grids on '{1}': {2} were rejected by Revit when writing the curve — extent mode restored, see diagnostics log.",
+    "gridsErrored":       "[{0}] Grids on '{1}': {2} failed with an error — see diagnostics log.",
+    "gridsMultiSegment":  "[{0}] Grids on '{1}': {2} are multi-segment — only the first segment's extents were copied.",
+    "gridsUnbound":       "[{0}] Grids on '{1}': {2} returned an unbound (infinite) line — Revit cannot use one as an extent, not trimmed.",
+    "gridsTargetOnly":    "[{0}] Grids on '{1}': {2} appear in the target view but not the source — left unchanged.",
+    "gridsRestoreFailed": "[{0}] '{1}' grid '{2}': write failed AND its extent mode could not be restored — that end is now 2D with no curve set.",
+    "couldNotTrimGrids":  "[{0}] Could not trim grids for '{1}'.",
+    // Revit has many ways to hide a grid; the cause is named so "not trimmed" can be acted on.
+    // Only a cause that DIFFERS from the source view is ever named — one present on both views
+    // cannot explain why the grid shows in one and not the other.
+    "gridCauseFilter":    "view filter '{0}' hides it (left unchanged — it governs other categories too)",
+    "gridCauseTemplate":  "a visibility write was rejected — view template '{0}' most likely controls it; see diagnostics log for the exact error",
+    "gridBlocked":        "[{0}] '{1}' grid '{2}': {3}. Trim attempted anyway.",
+    "couldNotMatchTitleLine":"[{0}] Could not match title line length for '{1}'.",
+    "couldNotAlignTitle": "[{0}] Could not align title for '{1}'.",
+    "viewTitlesSome":     "View titles: {0} aligned, {1} could not be adjusted.",
+    // Placement is PREDICTED from the source view and this run's own writes rather than read back
+    // after a regenerate. SetBoxCenter is absolute, so a prediction that missed is corrected
+    // exactly — never nudged — once the run regenerates and the real crop can be measured.
+    "placementCorrected": "[{0}] '{1}' crop differed from the predicted geometry — viewport re-placed ({2}' correction).",
+    "couldNotVerifyPlacement": "[{0}] Could not verify the final placement of '{1}' — see diagnostics log.",
+    "couldNotReadAnnoCrop": "[warn] Could not read the annotation crop on view '{0}' — it is treated as having none, so this view may not register exactly.",
+    "annoScaleDiffers":   "[{0}] '{1}' scale differs from its source — annotation-crop margins are copied in model feet, so the printed margin will differ.",
+
+    // ── Legends ──────────────────────────────────────────────────────────────────────────────
+    // A legend is the only view type Revit places on many sheets, so it is matched by the legend
+    // VIEW's id rather than by geometry, and its placement is a straight copy of a sheet
+    // coordinate. The per-sheet roll-up line only prints when something actually changed; the
+    // zero case is reported once against the REFERENCE, not once per target.
+    "legendsResult":      "[{0}] Legends: {1} placed, {2} moved, {3} already in place.",
+    "legendsNoneOnSource":"Reference '{0}' carries no legends — nothing for the legend option to place.",
+    "legendsSummary":     "Legends: {0} placed, {1} moved, {2} already in place, {3} left unchanged.",
+    // A keynote legend is a ScheduleSheetInstance, not a viewport — this tool cannot place one, and
+    // saying so beats letting the gap be discovered on a plot.
+    "legendSchedulesIgnored": "Reference '{0}' also carries {1} schedule instance(s) (e.g. a keynote legend) — those are not legends and are not placed.",
+    "legendExtra":        "[{0}] Legend '{1}' is on this sheet but not on the reference — left unchanged.",
+    "legendCannotPlace":  "[{0}] Revit will not add legend '{1}' to this sheet — not placed.",
+    "legendCreateFailed": "[{0}] Failed to place legend '{1}' — see diagnostics log.",
+    "legendMoveFailed":   "[{0}] Failed to move legend '{1}' — see diagnostics log.",
+    // The viewport type decides whether a view title is drawn, and the box centre measures the
+    // drawing WITH its title — so matching the type is what makes the placement exact. It also
+    // changes how the legend looks, which is why it is reported rather than done quietly.
+    "legendTypeChanged":  "[{0}] Legend '{1}': viewport type changed to match the reference (this is what makes the titles line up).",
+    "legendTypeFailed":   "[{0}] Legend '{1}': could not match the reference's viewport type — its title may sit differently.",
+    "legendRotationFailed":"[{0}] Legend '{1}': could not match the reference's rotation.",
+    "legendTitleFailed":  "[{0}] Legend '{1}': could not match the reference's view-title settings — it may not register exactly.",
+    // A partial read of a TARGET sheet's legends would look like "this sheet has none" and be
+    // answered by creating duplicates on top of what is already there, so the sheet is skipped.
+    "legendReadFailed":   "[{0}] Could not read this sheet's existing legends — skipped, so nothing is duplicated on top of them. See diagnostics log.",
+    "legendSourceReadPartial": "Reference '{0}': some legend viewports could not be read — any legend missing from the list below was not copied. See diagnostics log.",
+    "legendRepinFailed":  "[{0}] Legend '{1}': moved, but could not be re-pinned — it is now unpinned.",
+    // Equal outline size means the two viewports draw the same footprint, so a centre gap is a real
+    // misplacement. A DIFFERENT size means the box grew around a stationary drawing — correcting
+    // that would displace a legend that is sitting correctly, so it is reported instead.
+    "legendCorrected":    "[{0}] Legend '{1}' was not where it was placed — corrected ({2}').",
+    "legendSizeDiffers":  "[{0}] Legend '{1}' draws a different footprint than on the reference (its view title still differs) — left where it is rather than moved to a position that would not register.",
+    "legendOffSheet":     "[{0}] Legend '{1}' lands outside this sheet's title block — the reference's sheet position was copied exactly; move it or undo the run.",
+    "legendOverlaps":     "[{0}] Legend '{1}' overlaps '{2}' on this sheet.",
+    "legendVerifyFailed": "[{0}] Could not verify the final placement of legend '{1}' — see diagnostics log."
+  }
+}
